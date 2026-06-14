@@ -172,6 +172,33 @@ export type OutreachResponse = {
   compliance_note: string;
 };
 
+export type MetricCard = {
+  key: string;
+  label: string;
+  value: number;
+  display_value: string;
+  description: string;
+};
+
+export type FunnelStep = {
+  key: string;
+  label: string;
+  count: number;
+};
+
+export type TrendPoint = {
+  label: string;
+  high_risk: number;
+  in_pool: number;
+  contacted: number;
+};
+
+export type AnalyticsSummary = {
+  metrics: MetricCard[];
+  funnel: FunnelStep[];
+  trend: TrendPoint[];
+};
+
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: "no-store"
@@ -378,4 +405,8 @@ export async function generateOutreach(candidateId: string): Promise<OutreachRes
     throw new Error(`API request failed: ${response.status} generate outreach`);
   }
   return response.json() as Promise<OutreachResponse>;
+}
+
+export function getAnalyticsSummary() {
+  return getJson<AnalyticsSummary>("/api/analytics/summary");
 }

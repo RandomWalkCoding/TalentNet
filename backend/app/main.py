@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.candidates import router as candidates_router
 from app.api.browser_tasks import router as browser_tasks_router
+from app.api.analytics import router as analytics_router
 from app.api.companies import router as companies_router
 from app.api.evidence import router as evidence_router
 from app.api.feedback import router as feedback_router
@@ -75,6 +76,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router, prefix="/api")
     app.include_router(browser_tasks_router, prefix="/api")
+    app.include_router(analytics_router, prefix="/api")
     app.include_router(companies_router, prefix="/api")
     app.include_router(candidates_router, prefix="/api")
     app.include_router(evidence_router, prefix="/api")

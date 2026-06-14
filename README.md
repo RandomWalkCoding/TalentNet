@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-6`
+`feature/stage-7`
 
 ## Stage 0 Scope
 
@@ -106,6 +106,19 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 - AI outputs cite saved evidence and refuse deterministic generation without evidence.
 - Candidate detail AI insights panel.
 - Editable outreach variants with copy action.
+
+## Stage 7 Scope
+
+- Backend analytics API:
+  - `GET /api/analytics/summary`
+- Metrics from real feedback, score, and talent-pool data:
+  - High-risk view rate.
+  - Pool join rate.
+  - Contact rate.
+  - Feedback rate.
+  - Success conversion rate.
+  - AI outreach adoption rate.
+- Frontend analytics page with metric cards, simple trend, and feedback funnel.
 
 ## Run Locally
 
