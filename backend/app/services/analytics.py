@@ -43,7 +43,7 @@ class AnalyticsService:
             item.candidate_id for item in feedback_items if item.outcome in SUCCESS_OUTCOMES
         }
 
-        high_risk_view_rate = self._rate(viewed_high_risk, max(len(candidates), 1))
+        high_risk_coverage_rate = self._rate(viewed_high_risk, max(len(candidates), 1))
         pool_join_rate = self._rate(
             len(pool_candidate_ids & set(latest_scores.keys())), max(len(latest_scores), 1)
         )
@@ -56,7 +56,7 @@ class AnalyticsService:
         )
 
         metrics = [
-            self._metric("high_risk_view_rate", "高风险查看率", high_risk_view_rate, "高风险候选人 / 总候选人"),
+            self._metric("high_risk_coverage_rate", "高风险覆盖率", high_risk_coverage_rate, "高风险候选人 / 总候选人"),
             self._metric("pool_join_rate", "猎场加入率", pool_join_rate, "加入猎场候选人 / 已评分候选人"),
             self._metric("contact_rate", "触达率", contact_rate, "已触达候选人 / 猎场候选人"),
             self._metric("feedback_rate", "反馈记录率", feedback_rate, "反馈记录 / 已触达候选人"),

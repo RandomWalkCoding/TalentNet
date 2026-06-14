@@ -29,6 +29,7 @@ def test_stage7_analytics_summary_uses_real_feedback_and_pool() -> None:
     metric_keys = {item["key"] for item in payload["metrics"]}
     assert "feedback_rate" in metric_keys
     assert "success_rate" in metric_keys
+    assert "high_risk_coverage_rate" in metric_keys
     assert payload["funnel"][0]["key"] == "high_risk"
     assert any(step["key"] == "success" and step["count"] >= 1 for step in payload["funnel"])
     assert payload["trend"]

@@ -149,6 +149,8 @@ Then open:
 - Frontend: http://127.0.0.1:3000
 - Backend health: http://127.0.0.1:8000/api/health
 
+If port `3000` or `8000` is already in use, stop the existing local dev process first.
+
 ## Run Locally
 
 Backend:

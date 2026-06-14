@@ -13,6 +13,9 @@ export default async function AnalyticsPage() {
       <div>
         <p className="text-sm font-medium text-muted-foreground">效能分析</p>
         <h1 className="mt-1 text-2xl font-semibold">MVP 指标看板</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          指标基于当前 Demo 数据实时计算，重置种子数据后会回到初始状态。
+        </p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
