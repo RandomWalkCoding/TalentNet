@@ -117,6 +117,40 @@ export type FeedbackCreate = {
   note?: string;
 };
 
+export type EvidenceDraft = {
+  candidate_id: string | null;
+  company_id: string | null;
+  source: string;
+  title: string;
+  url: string | null;
+  screenshot_path: string | null;
+  summary: string;
+  raw_text: string | null;
+  confidence: number;
+};
+
+export type BrowserTask = {
+  id: string;
+  user_id: string | null;
+  task_type: string;
+  query: string;
+  target_site: string;
+  status: string;
+  result_summary: string | null;
+  evidence_draft: EvidenceDraft | null;
+  error_message: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BrowserTaskCreate = {
+  task_type: string;
+  query: string;
+  target_site: string;
+  candidate_id?: string;
+  company_id?: string;
+};
+
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: "no-store"
@@ -260,4 +294,45 @@ export async function createFeedback(payload: FeedbackCreate): Promise<Feedback>
     throw new Error(`API request failed: ${response.status} create feedback`);
   }
   return response.json() as Promise<Feedback>;
+}
+
+export function getBrowserTasks() {
+  return getJson<BrowserTask[]>("/api/browser-tasks");
+}
+
+export async function createBrowserTask(payload: BrowserTaskCreate): Promise<BrowserTask> {
+  const response = await fetch(`${API_BASE_URL}/api/browser-tasks`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} create browser task`);
+  }
+  return response.json() as Promise<BrowserTask>;
+}
+
+export async function cancelBrowserTask(taskId: string): Promise<BrowserTask> {
+  const response = await fetch(`${API_BASE_URL}/api/browser-tasks/${taskId}/cancel`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} cancel browser task`);
+  }
+  return response.json() as Promise<BrowserTask>;
+}
+
+export async function confirmBrowserTaskEvidence(taskId: string): Promise<Evidence> {
+  const response = await fetch(`${API_BASE_URL}/api/browser-tasks/${taskId}/confirm-evidence`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} confirm evidence`);
+  }
+  return response.json() as Promise<Evidence>;
 }

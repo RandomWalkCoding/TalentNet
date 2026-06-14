@@ -69,3 +69,26 @@ export const CONTACT_CHANNEL_LABELS: Record<string, string> = {
   wechat: "微信",
   other: "其他"
 };
+
+export const BROWSER_TASK_STATUS_LABELS: Record<string, string> = {
+  pending: "待执行",
+  running: "执行中",
+  waiting_user: "待确认",
+  completed: "已完成",
+  failed: "失败",
+  cancelled: "已取消"
+};
+
+export const TARGET_SITE_LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  maimai: "脉脉",
+  search_engine: "搜索引擎",
+  arxiv: "arXiv",
+  company_site: "公司官网"
+};
+
+export const BROWSER_TASK_TYPE_LABELS: Record<string, string> = {
+  search_candidate: "搜索候选人",
+  verify_profile: "验证资料",
+  search_company_signal: "搜索公司信号"
+};

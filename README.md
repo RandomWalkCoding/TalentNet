@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-4`
+`feature/stage-5`
 
 ## Stage 0 Scope
 
@@ -83,6 +83,19 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 - Badcase persistence when outcome is `bad_prediction`.
 - Candidate detail feedback panel and history.
 - Talent pool quick feedback control.
+
+## Stage 5 Scope
+
+- Backend browser task APIs:
+  - `POST /api/browser-tasks`
+  - `GET /api/browser-tasks`
+  - `GET /api/browser-tasks/{id}`
+  - `POST /api/browser-tasks/{id}/cancel`
+  - `POST /api/browser-tasks/{id}/confirm-evidence`
+- Playwright dependency is added on the backend.
+- Demo browser task service generates user-confirmable evidence drafts.
+- Confirming a draft writes evidence and refreshes the candidate score.
+- Frontend browser task form, status list, evidence draft display, cancel, and confirm actions.
 
 ## Run Locally
 
