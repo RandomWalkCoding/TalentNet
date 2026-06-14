@@ -1,4 +1,5 @@
 import { AddToPoolButton } from "@/components/add-to-pool-button";
+import { AIInsightsPanel } from "@/components/ai-insights-panel";
 import { CandidateScoreCard } from "@/components/candidate-score-card";
 import { FeedbackPanel } from "@/components/feedback-panel";
 import { RiskBadge } from "@/components/risk-badge";
@@ -94,6 +95,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
         </div>
       </div>
       <FeedbackPanel candidateId={candidate.id} feedback={feedback} />
+      <AIInsightsPanel candidateId={candidate.id} />
     </section>
   );
 }

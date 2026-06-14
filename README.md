@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-5`
+`feature/stage-6`
 
 ## Stage 0 Scope
 
@@ -96,6 +96,16 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 - Demo browser task service generates user-confirmable evidence drafts.
 - Confirming a draft writes evidence and refreshes the candidate score.
 - Frontend browser task form, status list, evidence draft display, cancel, and confirm actions.
+
+## Stage 6 Scope
+
+- Backend structured `LLMService`.
+- APIs:
+  - `POST /api/candidates/{id}/generate-summary`
+  - `POST /api/candidates/{id}/generate-outreach`
+- AI outputs cite saved evidence and refuse deterministic generation without evidence.
+- Candidate detail AI insights panel.
+- Editable outreach variants with copy action.
 
 ## Run Locally
 

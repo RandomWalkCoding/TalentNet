@@ -151,6 +151,27 @@ export type BrowserTaskCreate = {
   company_id?: string;
 };
 
+export type AISummary = {
+  candidate_id: string;
+  summary: string;
+  risk_explanation: string;
+  conflict_notes: string[];
+  cited_evidence_ids: string[];
+  limitations: string[];
+};
+
+export type OutreachVariant = {
+  tone: string;
+  message: string;
+  evidence_ids: string[];
+};
+
+export type OutreachResponse = {
+  candidate_id: string;
+  variants: OutreachVariant[];
+  compliance_note: string;
+};
+
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: "no-store"
@@ -335,4 +356,26 @@ export async function confirmBrowserTaskEvidence(taskId: string): Promise<Eviden
     throw new Error(`API request failed: ${response.status} confirm evidence`);
   }
   return response.json() as Promise<Evidence>;
+}
+
+export async function generateSummary(candidateId: string): Promise<AISummary> {
+  const response = await fetch(`${API_BASE_URL}/api/candidates/${candidateId}/generate-summary`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} generate summary`);
+  }
+  return response.json() as Promise<AISummary>;
+}
+
+export async function generateOutreach(candidateId: string): Promise<OutreachResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/candidates/${candidateId}/generate-outreach`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} generate outreach`);
+  }
+  return response.json() as Promise<OutreachResponse>;
 }
