@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from app.api.candidates import router as candidates_router
 from app.api.companies import router as companies_router
 from app.api.evidence import router as evidence_router
+from app.api.feedback import router as feedback_router
 from app.api.health import router as health_router
 from app.api.scoring import router as scoring_router
 from app.api.talent_pool import router as talent_pool_router
@@ -76,6 +77,7 @@ def create_app() -> FastAPI:
     app.include_router(evidence_router, prefix="/api")
     app.include_router(scoring_router, prefix="/api")
     app.include_router(talent_pool_router, prefix="/api")
+    app.include_router(feedback_router, prefix="/api")
 
     return app
 

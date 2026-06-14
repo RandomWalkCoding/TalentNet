@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { QuickFeedbackControl } from "@/components/quick-feedback-control";
 import { RiskBadge } from "@/components/risk-badge";
 import { TalentPoolStatusControl } from "@/components/talent-pool-status-control";
 import { getCompanies, getTalentPool } from "@/lib/api";
@@ -88,6 +89,7 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
               <th className="px-4 py-3 font-medium">窗口期</th>
               <th className="px-4 py-3 font-medium">优先级</th>
               <th className="px-4 py-3 font-medium">状态</th>
+              <th className="px-4 py-3 font-medium">反馈</th>
             </tr>
           </thead>
           <tbody>
@@ -115,11 +117,14 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
                   <td className="px-4 py-3">
                     <TalentPoolStatusControl itemId={item.id} status={item.status} />
                   </td>
+                  <td className="px-4 py-3">
+                    <QuickFeedbackControl candidateId={item.candidate_id} />
+                  </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
+                <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
                   暂无猎场候选人，请先在候选人详情页加入人才猎场。
                 </td>
               </tr>

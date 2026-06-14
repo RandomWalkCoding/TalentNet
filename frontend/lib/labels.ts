@@ -48,3 +48,24 @@ export const PRIORITY_LABELS: Record<string, string> = {
   medium: "中",
   low: "低"
 };
+
+export const OUTCOME_LABELS: Record<string, string> = {
+  contacted: "已联系",
+  no_response: "暂无回应",
+  rejected: "明确拒绝",
+  not_interested: "当前不感兴趣",
+  interested: "表示兴趣",
+  in_process: "进入流程",
+  offer_sent: "已发 Offer",
+  hired: "成功入职",
+  bad_prediction: "AI 判断错误"
+};
+
+export const CONTACT_CHANNEL_LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  maimai: "脉脉",
+  email: "邮件",
+  phone: "电话",
+  wechat: "微信",
+  other: "其他"
+};

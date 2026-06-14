@@ -1,7 +1,8 @@
 import { AddToPoolButton } from "@/components/add-to-pool-button";
 import { CandidateScoreCard } from "@/components/candidate-score-card";
+import { FeedbackPanel } from "@/components/feedback-panel";
 import { RiskBadge } from "@/components/risk-badge";
-import { getCandidate } from "@/lib/api";
+import { getCandidate, getFeedback } from "@/lib/api";
 import { SOURCE_LABELS } from "@/lib/labels";
 
 type CandidatePageProps = {
@@ -12,7 +13,7 @@ type CandidatePageProps = {
 
 export default async function CandidatePage({ params }: CandidatePageProps) {
   const { id } = await params;
-  const candidate = await getCandidate(id);
+  const [candidate, feedback] = await Promise.all([getCandidate(id), getFeedback(id)]);
 
   return (
     <section className="space-y-6">
@@ -92,6 +93,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
           </div>
         </div>
       </div>
+      <FeedbackPanel candidateId={candidate.id} feedback={feedback} />
     </section>
   );
 }

@@ -99,6 +99,24 @@ export type TalentPoolUpdate = {
   note?: string;
 };
 
+export type Feedback = {
+  id: string;
+  candidate_id: string;
+  user_id: string | null;
+  outcome: string;
+  contact_channel: string | null;
+  note: string | null;
+  contacted_at: string | null;
+  created_at: string;
+};
+
+export type FeedbackCreate = {
+  candidate_id: string;
+  outcome: string;
+  contact_channel?: string;
+  note?: string;
+};
+
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: "no-store"
@@ -223,4 +241,23 @@ export async function deleteTalentPoolItem(itemId: string): Promise<void> {
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status} delete talent pool`);
   }
+}
+
+export function getFeedback(candidateId: string) {
+  return getJson<Feedback[]>(`/api/feedback?candidate_id=${candidateId}`);
+}
+
+export async function createFeedback(payload: FeedbackCreate): Promise<Feedback> {
+  const response = await fetch(`${API_BASE_URL}/api/feedback`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} create feedback`);
+  }
+  return response.json() as Promise<Feedback>;
 }

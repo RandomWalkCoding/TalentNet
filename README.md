@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-3`
+`feature/stage-4`
 
 ## Stage 0 Scope
 
@@ -64,6 +64,25 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 - Candidate detail add-to-pool action.
 - Talent pool page with company, risk, status, and pending-feedback filters.
 - Talent pool status update control.
+
+## Stage 4 Scope
+
+- Backend feedback APIs:
+  - `POST /api/feedback`
+  - `GET /api/feedback?candidate_id=`
+- Supported Outcome values:
+  - `contacted`
+  - `no_response`
+  - `rejected`
+  - `not_interested`
+  - `interested`
+  - `in_process`
+  - `offer_sent`
+  - `hired`
+  - `bad_prediction`
+- Badcase persistence when outcome is `bad_prediction`.
+- Candidate detail feedback panel and history.
+- Talent pool quick feedback control.
 
 ## Run Locally
 
