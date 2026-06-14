@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-0`
+`feature/stage-1`
 
 ## Stage 0 Scope
 
@@ -22,6 +22,26 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
   - `/browser-tasks`
   - `/analytics`
 - Frontend health check against backend.
+
+## Stage 1 Scope
+
+- Backend SQLAlchemy models:
+  - Company
+  - Candidate
+  - Evidence
+  - CandidateScore
+  - TalentPoolItem
+  - Feedback
+  - BrowserTask
+- Seed demo data on API startup.
+- APIs:
+  - `GET /api/companies`
+  - `GET /api/candidates`
+  - `GET /api/candidates/{id}`
+  - `GET /api/evidence?candidate_id=`
+- Frontend dashboard company cards and high-risk candidates.
+- Candidate list page.
+- Candidate detail page with base profile, score summary, and evidence list.
 
 ## Run Locally
 

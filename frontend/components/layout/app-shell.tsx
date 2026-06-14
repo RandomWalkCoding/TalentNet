@@ -4,6 +4,7 @@ import {
   Building2,
   Crosshair,
   LayoutDashboard,
+  List,
   Search,
   UserRound
 } from "lucide-react";
@@ -11,7 +12,8 @@ import {
 const navItems = [
   { href: "/dashboard", label: "情报总览", icon: LayoutDashboard },
   { href: "/companies", label: "竞对公司", icon: Building2 },
-  { href: "/candidates/demo", label: "候选人详情", icon: UserRound },
+  { href: "/candidates", label: "候选人列表", icon: List },
+  { href: "/candidates/cand_lin_chen", label: "候选人详情", icon: UserRound },
   { href: "/talent-pool", label: "人才猎场", icon: Crosshair },
   { href: "/browser-tasks", label: "浏览器任务", icon: Search },
   { href: "/analytics", label: "效能分析", icon: BarChart3 }
