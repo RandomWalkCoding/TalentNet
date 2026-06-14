@@ -33,3 +33,18 @@ export const REASON_CODE_LABELS: Record<string, string> = {
   market_signal: "市场信号",
   manual_flag: "人工标注"
 };
+
+export const FOLLOW_STATUS_LABELS: Record<string, string> = {
+  new: "新线索",
+  in_pool: "已入猎场",
+  watching: "观察中",
+  contacted: "已触达",
+  in_process: "流程中",
+  closed: "已关闭"
+};
+
+export const PRIORITY_LABELS: Record<string, string> = {
+  high: "高",
+  medium: "中",
+  low: "低"
+};

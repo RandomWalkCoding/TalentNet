@@ -73,6 +73,32 @@ export type CandidateDetail = {
   evidence: Evidence[];
 };
 
+export type TalentPoolItem = {
+  id: string;
+  candidate_id: string;
+  candidate_name: string;
+  company_id: string;
+  company_name: string;
+  title: string;
+  department: string | null;
+  domain: string | null;
+  location: string | null;
+  priority: string;
+  status: string;
+  note: string | null;
+  risk_level: string | null;
+  risk_score: number | null;
+  confidence_score: number | null;
+  recommended_window: string | null;
+  added_at: string;
+};
+
+export type TalentPoolUpdate = {
+  priority?: string;
+  status?: string;
+  note?: string;
+};
+
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: "no-store"
@@ -143,4 +169,58 @@ export async function refreshCandidateScore(id: string): Promise<CandidateScore>
 
 export function getEvidence(candidateId: string) {
   return getJson<Evidence[]>(`/api/evidence?candidate_id=${candidateId}`);
+}
+
+export function getTalentPool(params?: {
+  company_id?: string;
+  risk_level?: string;
+  status?: string;
+  pending_feedback?: boolean;
+}) {
+  const search = new URLSearchParams();
+  if (params?.company_id) search.set("company_id", params.company_id);
+  if (params?.risk_level) search.set("risk_level", params.risk_level);
+  if (params?.status) search.set("status", params.status);
+  if (params?.pending_feedback) search.set("pending_feedback", "true");
+  const query = search.toString();
+  return getJson<TalentPoolItem[]>(`/api/talent-pool${query ? `?${query}` : ""}`);
+}
+
+export async function addCandidateToPool(candidateId: string): Promise<TalentPoolItem> {
+  const response = await fetch(`${API_BASE_URL}/api/candidates/${candidateId}/add-to-pool`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} add-to-pool`);
+  }
+  return response.json() as Promise<TalentPoolItem>;
+}
+
+export async function updateTalentPoolItem(
+  itemId: string,
+  payload: TalentPoolUpdate
+): Promise<TalentPoolItem> {
+  const response = await fetch(`${API_BASE_URL}/api/talent-pool/${itemId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} update talent pool`);
+  }
+  return response.json() as Promise<TalentPoolItem>;
+}
+
+export async function deleteTalentPoolItem(itemId: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/api/talent-pool/${itemId}`, {
+    method: "DELETE",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} delete talent pool`);
+  }
 }

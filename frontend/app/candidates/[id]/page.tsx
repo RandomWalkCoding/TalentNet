@@ -1,3 +1,4 @@
+import { AddToPoolButton } from "@/components/add-to-pool-button";
 import { CandidateScoreCard } from "@/components/candidate-score-card";
 import { RiskBadge } from "@/components/risk-badge";
 import { getCandidate } from "@/lib/api";
@@ -23,7 +24,10 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
             {candidate.company_name} / {candidate.department} / {candidate.title}
           </p>
         </div>
-        <RiskBadge level={candidate.latest_score?.risk_level ?? null} />
+        <div className="flex flex-col items-end gap-3">
+          <RiskBadge level={candidate.latest_score?.risk_level ?? null} />
+          <AddToPoolButton candidateId={candidate.id} />
+        </div>
       </div>
       <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-4">
