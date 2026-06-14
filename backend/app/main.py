@@ -19,6 +19,7 @@ from app.api.talent_pool import router as talent_pool_router
 from app.core.config import settings
 from app.core.database import SessionLocal, init_db
 from app.core.errors import AppError
+from app.core.logging import configure_logging
 from app.core.seed import seed_demo_data
 
 
@@ -31,6 +32,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
+    configure_logging()
     app = FastAPI(
         title="TalentNet API",
         version="0.1.0",

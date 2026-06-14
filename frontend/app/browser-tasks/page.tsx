@@ -1,5 +1,8 @@
+import { Search } from "lucide-react";
+
 import { BrowserTaskActions } from "@/components/browser-task-actions";
 import { BrowserTaskForm } from "@/components/browser-task-form";
+import { EmptyState } from "@/components/empty-state";
 import { getBrowserTasks, getCandidates, getCompanies } from "@/lib/api";
 import {
   BROWSER_TASK_STATUS_LABELS,
@@ -79,9 +82,11 @@ export default async function BrowserTasksPage() {
             </div>
           ))
         ) : (
-          <div className="rounded-lg border border-dashed bg-white p-8 text-center text-sm text-muted-foreground">
-            暂无浏览器任务，请创建一个 Demo 搜索任务。
-          </div>
+          <EmptyState
+            icon={Search}
+            title="暂无浏览器任务"
+            description="创建一个 Demo 搜索任务后，后端会生成待确认的证据草稿。"
+          />
         )}
       </div>
     </section>

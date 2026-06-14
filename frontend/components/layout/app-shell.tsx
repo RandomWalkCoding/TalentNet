@@ -56,8 +56,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Stage 0
             </div>
           </div>
+          <nav className="mt-4 flex gap-2 overflow-x-auto pb-1 md:hidden">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-2 text-sm text-slate-700"
+                >
+                  <Icon className="h-4 w-4" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </header>
-        <main className="px-5 py-6">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-5">{children}</main>
       </div>
     </div>
   );

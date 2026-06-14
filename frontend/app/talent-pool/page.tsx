@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Crosshair } from "lucide-react";
 
+import { EmptyState } from "@/components/empty-state";
 import { QuickFeedbackControl } from "@/components/quick-feedback-control";
 import { RiskBadge } from "@/components/risk-badge";
 import { TalentPoolStatusControl } from "@/components/talent-pool-status-control";
@@ -124,8 +126,12 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
-                  暂无猎场候选人，请先在候选人详情页加入人才猎场。
+                <td colSpan={7} className="p-4">
+                  <EmptyState
+                    icon={Crosshair}
+                    title="暂无猎场候选人"
+                    description="请先在候选人详情页加入人才猎场，系统会按风险分和窗口期排序。"
+                  />
                 </td>
               </tr>
             )}

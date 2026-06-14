@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-7`
+`feature/stage-8`
 
 ## Stage 0 Scope
 
@@ -119,6 +119,35 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
   - Success conversion rate.
   - AI outreach adoption rate.
 - Frontend analytics page with metric cards, simple trend, and feedback funnel.
+
+## Stage 8 Scope
+
+- Backend logging setup.
+- Demo seed reset script.
+- Frontend empty states and mobile navigation polish.
+- Demo walkthrough.
+- One-command startup scripts:
+  - `start.ps1`
+  - `start.sh`
+
+## One-command Demo
+
+Windows PowerShell:
+
+```powershell
+.\start.ps1
+```
+
+macOS/Linux/Git Bash:
+
+```bash
+./start.sh
+```
+
+Then open:
+
+- Frontend: http://127.0.0.1:3000
+- Backend health: http://127.0.0.1:8000/api/health
 
 ## Run Locally
 
