@@ -1,3 +1,4 @@
+import { CandidateScoreCard } from "@/components/candidate-score-card";
 import { RiskBadge } from "@/components/risk-badge";
 import { getCandidate } from "@/lib/api";
 import { SOURCE_LABELS } from "@/lib/labels";
@@ -47,33 +48,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
               </div>
             </dl>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-semibold">当前评分</h2>
-            {candidate.latest_score ? (
-              <div className="mt-4 space-y-3 text-sm">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-md bg-muted p-3">
-                    <p className="text-muted-foreground">风险分</p>
-                    <p className="text-2xl font-semibold">
-                      {candidate.latest_score.risk_score}
-                    </p>
-                  </div>
-                  <div className="rounded-md bg-muted p-3">
-                    <p className="text-muted-foreground">置信度</p>
-                    <p className="text-2xl font-semibold">
-                      {candidate.latest_score.confidence_score}
-                    </p>
-                  </div>
-                </div>
-                <p className="leading-6">{candidate.latest_score.explanation}</p>
-                <p className="text-muted-foreground">
-                  推荐窗口：{candidate.latest_score.recommended_window}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-3 text-sm text-muted-foreground">暂无评分</p>
-            )}
-          </div>
+          <CandidateScoreCard candidateId={candidate.id} score={candidate.latest_score} />
         </div>
         <div className="rounded-lg border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">

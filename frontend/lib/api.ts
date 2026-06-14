@@ -124,6 +124,23 @@ export function getCandidate(id: string) {
   return getJson<CandidateDetail>(`/api/candidates/${id}`);
 }
 
+export function getCandidateScore(id: string) {
+  return getJson<CandidateScore>(`/api/candidates/${id}/score`);
+}
+
+export async function refreshCandidateScore(id: string): Promise<CandidateScore> {
+  const response = await fetch(`${API_BASE_URL}/api/candidates/${id}/refresh-score`, {
+    method: "POST",
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} refresh-score`);
+  }
+
+  return response.json() as Promise<CandidateScore>;
+}
+
 export function getEvidence(candidateId: string) {
   return getJson<Evidence[]>(`/api/evidence?candidate_id=${candidateId}`);
 }

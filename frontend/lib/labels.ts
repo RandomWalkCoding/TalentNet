@@ -23,3 +23,13 @@ export const SOURCE_LABELS: Record<string, string> = {
   job_site: "招聘网站",
   manual: "人工录入"
 };
+
+export const REASON_CODE_LABELS: Record<string, string> = {
+  profile_activity: "资料活跃",
+  research_silence: "产出下降",
+  team_signal: "团队信号",
+  career_anniversary: "职业窗口",
+  peer_movement: "同事流动",
+  market_signal: "市场信号",
+  manual_flag: "人工标注"
+};

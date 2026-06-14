@@ -4,7 +4,7 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 
 ## Current Branch
 
-`feature/stage-1`
+`feature/stage-2`
 
 ## Stage 0 Scope
 
@@ -42,6 +42,16 @@ TalentNet is an AI-assisted competitive talent intelligence demo.
 - Frontend dashboard company cards and high-risk candidates.
 - Candidate list page.
 - Candidate detail page with base profile, score summary, and evidence list.
+
+## Stage 2 Scope
+
+- Backend `RiskScoringService`.
+- Evidence-based feature extraction and rule scoring.
+- APIs:
+  - `GET /api/candidates/{id}/score`
+  - `POST /api/candidates/{id}/refresh-score`
+- Candidate detail score card.
+- Refresh score button that persists a new backend score and refreshes the page.
 
 ## Run Locally
 
