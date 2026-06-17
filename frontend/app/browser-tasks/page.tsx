@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 
 import { BrowserTaskActions } from "@/components/browser-task-actions";
+import { BrowserTaskDraftEditor } from "@/components/browser-task-draft-editor";
 import { BrowserTaskForm } from "@/components/browser-task-form";
 import { EmptyState } from "@/components/empty-state";
 import { getBrowserTasks, getCandidates, getCompanies } from "@/lib/api";
@@ -29,7 +30,7 @@ export default async function BrowserTasksPage() {
       </div>
 
       <div className="rounded-lg border border-amber-200 bg-amber-50 px-5 py-4 text-sm font-semibold leading-6 text-amber-950">
-        所有网页结果必须人工确认后才会入库。后端负责任务编排和状态流转，前端只提交任务和确认结果。
+        所有网页结果必须人工确认后才会入库。后端负责任务编排、草稿保存和状态流转，前端只提交任务和确认结果。
       </div>
 
       <BrowserTaskForm candidates={candidates} companies={companies} />
@@ -77,6 +78,9 @@ export default async function BrowserTasksPage() {
                       >
                         查看来源
                       </a>
+                    ) : null}
+                    {task.status === "waiting_user" ? (
+                      <BrowserTaskDraftEditor taskId={task.id} draft={task.evidence_draft} />
                     ) : null}
                   </div>
                 ) : null}

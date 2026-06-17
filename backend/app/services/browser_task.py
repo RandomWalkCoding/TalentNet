@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.models import BrowserTask, Evidence
-from app.schemas.browser_task import BrowserTaskCreate, BrowserTaskRead
-from app.services.risk_scoring import RiskScoringService
+from app.repositories.evidence import EvidenceRepository
+from app.schemas.browser_task import BrowserTaskCreate, BrowserTaskRead, EvidenceDraftUpdate
+from app.schemas.evidence import EvidenceCreate
 
 TARGET_SITE_TO_SOURCE = {
     "linkedin": "linkedin_visible",
@@ -21,7 +22,7 @@ TARGET_SITE_TO_SOURCE = {
 
 class BrowserTaskService:
     def __init__(self) -> None:
-        self.scoring = RiskScoringService()
+        self.evidence_repository = EvidenceRepository()
 
     def create_task(self, db: Session, payload: BrowserTaskCreate) -> BrowserTaskRead:
         task = BrowserTask(
@@ -67,6 +68,30 @@ class BrowserTaskService:
         db.refresh(task)
         return BrowserTaskRead.model_validate(task)
 
+    def update_evidence_draft(
+        self, db: Session, task_id: str, payload: EvidenceDraftUpdate
+    ) -> BrowserTaskRead:
+        task = db.get(BrowserTask, task_id)
+        if task is None:
+            raise AppError(
+                code="BROWSER_TASK_NOT_FOUND",
+                message="Browser task does not exist.",
+                status_code=404,
+            )
+        if task.status != "waiting_user" or not task.evidence_draft:
+            raise AppError(
+                code="EVIDENCE_DRAFT_NOT_EDITABLE",
+                message="Evidence draft can only be edited before confirmation.",
+                status_code=400,
+            )
+        task.evidence_draft = {
+            **task.evidence_draft,
+            **payload.model_dump(exclude_unset=True),
+        }
+        db.commit()
+        db.refresh(task)
+        return BrowserTaskRead.model_validate(task)
+
     def confirm_evidence(self, db: Session, task_id: str) -> Evidence:
         task = db.get(BrowserTask, task_id)
         if task is None:
@@ -90,27 +115,27 @@ class BrowserTaskService:
                 status_code=400,
             )
 
-        evidence = Evidence(
-            id=f"ev_{uuid4().hex}",
-            candidate_id=candidate_id,
-            company_id=draft.get("company_id"),
-            source=draft["source"],
-            title=draft["title"],
-            url=draft.get("url"),
-            screenshot_path=draft.get("screenshot_path"),
-            observed_at=datetime.now(timezone.utc),
-            event_time=datetime.now(timezone.utc),
-            summary=draft["summary"],
-            raw_text=draft.get("raw_text"),
-            confidence=float(draft.get("confidence", 0.65)),
-            confirmed_by_user=True,
+        evidence = self.evidence_repository.create(
+            db,
+            EvidenceCreate(
+                candidate_id=candidate_id,
+                company_id=draft.get("company_id"),
+                source=draft["source"],
+                title=draft["title"],
+                url=draft.get("url"),
+                screenshot_path=draft.get("screenshot_path"),
+                observed_at=datetime.now(timezone.utc),
+                event_time=datetime.now(timezone.utc),
+                summary=draft["summary"],
+                raw_text=draft.get("raw_text"),
+                confidence=float(draft.get("confidence", 0.65)),
+                confirmed_by_user=True,
+            ),
         )
-        db.add(evidence)
         task.status = "completed"
         task.result_summary = f"已确认并保存证据：{evidence.title}"
         db.commit()
         db.refresh(evidence)
-        self.scoring.refresh_candidate_score(db, candidate_id)
         return evidence
 
     def run_demo_task(

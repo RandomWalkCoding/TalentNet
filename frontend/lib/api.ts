@@ -41,6 +41,24 @@ export type Evidence = {
   confirmed_by_user: boolean;
 };
 
+export type EvidenceCreate = {
+  candidate_id: string;
+  company_id?: string | null;
+  source: string;
+  title: string;
+  url?: string | null;
+  screenshot_path?: string | null;
+  summary: string;
+  raw_text?: string | null;
+  confidence: number;
+  confirmed_by_user?: boolean;
+};
+
+export type EvidenceDraftUpdate = Partial<Omit<EvidenceDraft, "candidate_id" | "company_id">> & {
+  candidate_id?: string | null;
+  company_id?: string | null;
+};
+
 export type CandidateScore = {
   id: string;
   candidate_id: string;
@@ -271,6 +289,32 @@ export function getEvidence(candidateId: string) {
   return getJson<Evidence[]>(`/api/evidence?candidate_id=${candidateId}`);
 }
 
+export async function createEvidence(payload: EvidenceCreate): Promise<Evidence> {
+  const response = await fetch(`${API_BASE_URL}/api/evidence`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} create evidence`);
+  }
+  return response.json() as Promise<Evidence>;
+}
+
+export async function confirmEvidence(evidenceId: string): Promise<Evidence> {
+  const response = await fetch(`${API_BASE_URL}/api/evidence/${evidenceId}/confirm`, {
+    method: "POST",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} confirm evidence`);
+  }
+  return response.json() as Promise<Evidence>;
+}
+
 export function getTalentPool(params?: {
   company_id?: string;
   risk_level?: string;
@@ -383,6 +427,24 @@ export async function confirmBrowserTaskEvidence(taskId: string): Promise<Eviden
     throw new Error(`API request failed: ${response.status} confirm evidence`);
   }
   return response.json() as Promise<Evidence>;
+}
+
+export async function updateBrowserTaskEvidenceDraft(
+  taskId: string,
+  payload: EvidenceDraftUpdate
+): Promise<BrowserTask> {
+  const response = await fetch(`${API_BASE_URL}/api/browser-tasks/${taskId}/evidence-draft`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} update evidence draft`);
+  }
+  return response.json() as Promise<BrowserTask>;
 }
 
 export async function generateSummary(candidateId: string): Promise<AISummary> {

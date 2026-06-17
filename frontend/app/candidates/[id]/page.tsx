@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { AddToPoolButton } from "@/components/add-to-pool-button";
 import { AIInsightsPanel } from "@/components/ai-insights-panel";
 import { CandidateScoreCard } from "@/components/candidate-score-card";
+import { EvidenceConfirmButton, EvidenceForm } from "@/components/evidence-form";
 import { FeedbackPanel } from "@/components/feedback-panel";
 import { RiskBadge } from "@/components/risk-badge";
 import { getCandidate, getFeedback } from "@/lib/api";
@@ -34,7 +35,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
               <RiskBadge level={candidate.latest_score?.risk_level ?? null} />
             </div>
             <p className="mt-3 text-sm leading-6 text-slate-300">
-              {candidate.company_name} / {candidate.department} / {candidate.title}
+              {candidate.company_name} / {candidate.department ?? "未标注部门"} / {candidate.title}
             </p>
           </div>
           <div className="flex flex-wrap items-start gap-3 lg:justify-end">
@@ -56,6 +57,8 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
           ))}
         </div>
       </div>
+
+      <EvidenceForm candidateId={candidate.id} companyId={candidate.current_company_id} />
 
       <div className="grid gap-4 xl:grid-cols-[0.82fr_1.18fr]">
         <div className="grid gap-4">
@@ -93,6 +96,22 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
                     {Math.round(evidence.confidence * 100)}%
                   </span>
                 </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span
+                    className={`rounded-md px-2 py-1 text-xs font-black ${
+                      evidence.confirmed_by_user
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-amber-100 text-amber-900"
+                    }`}
+                  >
+                    {evidence.confirmed_by_user ? "已确认" : "待确认"}
+                  </span>
+                  {evidence.screenshot_path ? (
+                    <span className="rounded-md bg-muted px-2 py-1 text-xs font-bold">
+                      {evidence.screenshot_path}
+                    </span>
+                  ) : null}
+                </div>
                 <p className="mt-3 text-sm leading-7 text-slate-700">{evidence.summary}</p>
                 {evidence.url ? (
                   <a
@@ -104,6 +123,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
                     查看来源 <ExternalLink className="h-4 w-4" />
                   </a>
                 ) : null}
+                {!evidence.confirmed_by_user ? <EvidenceConfirmButton evidenceId={evidence.id} /> : null}
               </article>
             ))}
           </div>

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.schemas.browser_task import BrowserTaskCreate, BrowserTaskRead
+from app.schemas.browser_task import BrowserTaskCreate, BrowserTaskRead, EvidenceDraftUpdate
 from app.schemas.evidence import EvidenceRead
 from app.services.browser_task import BrowserTaskService
 
@@ -30,6 +30,15 @@ def get_browser_task(task_id: str, db: Session = Depends(get_db)) -> BrowserTask
 @router.post("/{task_id}/cancel", response_model=BrowserTaskRead)
 def cancel_browser_task(task_id: str, db: Session = Depends(get_db)) -> BrowserTaskRead:
     return service.cancel_task(db, task_id)
+
+
+@router.patch("/{task_id}/evidence-draft", response_model=BrowserTaskRead)
+def update_browser_task_evidence_draft(
+    task_id: str,
+    payload: EvidenceDraftUpdate,
+    db: Session = Depends(get_db),
+) -> BrowserTaskRead:
+    return service.update_evidence_draft(db, task_id, payload)
 
 
 @router.post("/{task_id}/confirm-evidence", response_model=EvidenceRead)

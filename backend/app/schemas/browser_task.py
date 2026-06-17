@@ -1,6 +1,8 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class BrowserTaskCreate(BaseModel):
@@ -21,6 +23,25 @@ class EvidenceDraft(BaseModel):
     summary: str
     raw_text: str | None = None
     confidence: float = 0.65
+
+
+class EvidenceDraftUpdate(BaseModel):
+    candidate_id: str | None = None
+    company_id: str | None = None
+    source: str | None = Field(default=None, min_length=1, max_length=60)
+    title: str | None = Field(default=None, min_length=1, max_length=240)
+    url: str | None = None
+    screenshot_path: str | None = None
+    summary: str | None = Field(default=None, min_length=1)
+    raw_text: str | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+
+    @model_validator(mode="before")
+    @classmethod
+    def require_at_least_one_field(cls, data: Any) -> Any:
+        if isinstance(data, dict) and not data:
+            raise ValueError("At least one draft field is required.")
+        return data
 
 
 class BrowserTaskRead(BaseModel):

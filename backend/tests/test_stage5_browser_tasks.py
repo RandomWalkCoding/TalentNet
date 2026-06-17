@@ -55,6 +55,36 @@ def test_stage5_confirm_evidence_refreshes_score() -> None:
     assert score.json()["model_version"] == "rules-v1"
 
 
+def test_stage5_edit_evidence_draft_before_confirming() -> None:
+    reset_db()
+    with TestClient(app) as client:
+        created = client.post(
+            "/api/browser-tasks",
+            json={
+                "task_type": "verify_profile",
+                "query": "Maya Singh agent systems",
+                "target_site": "company_site",
+                "candidate_id": "cand_maya_singh",
+                "company_id": "company_deepmind",
+            },
+        ).json()
+        edited = client.patch(
+            f"/api/browser-tasks/{created['id']}/evidence-draft",
+            json={
+                "title": "Edited public page signal",
+                "summary": "User reviewed the draft and corrected the public page evidence.",
+                "confidence": 0.91,
+            },
+        )
+        confirmed = client.post(f"/api/browser-tasks/{created['id']}/confirm-evidence")
+
+    assert edited.status_code == 200
+    assert edited.json()["evidence_draft"]["title"] == "Edited public page signal"
+    assert confirmed.status_code == 200
+    assert confirmed.json()["title"] == "Edited public page signal"
+    assert confirmed.json()["confidence"] == 0.91
+
+
 def test_stage5_cancel_browser_task() -> None:
     reset_db()
     with TestClient(app) as client:

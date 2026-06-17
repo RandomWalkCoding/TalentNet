@@ -1,6 +1,7 @@
 from datetime import datetime
+from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class EvidenceRead(BaseModel):
@@ -18,3 +19,39 @@ class EvidenceRead(BaseModel):
     confirmed_by_user: bool
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class EvidenceCreate(BaseModel):
+    candidate_id: str
+    company_id: str | None = None
+    source: str = Field(min_length=1, max_length=60)
+    title: str = Field(min_length=1, max_length=240)
+    url: str | None = Field(default=None, max_length=500)
+    screenshot_path: str | None = Field(default=None, max_length=500)
+    observed_at: datetime | None = None
+    event_time: datetime | None = None
+    summary: str = Field(min_length=1)
+    raw_text: str | None = None
+    confidence: float = Field(default=0.7, ge=0, le=1)
+    confirmed_by_user: bool = False
+
+
+class EvidenceUpdate(BaseModel):
+    company_id: str | None = None
+    source: str | None = Field(default=None, min_length=1, max_length=60)
+    title: str | None = Field(default=None, min_length=1, max_length=240)
+    url: str | None = Field(default=None, max_length=500)
+    screenshot_path: str | None = Field(default=None, max_length=500)
+    observed_at: datetime | None = None
+    event_time: datetime | None = None
+    summary: str | None = Field(default=None, min_length=1)
+    raw_text: str | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    confirmed_by_user: bool | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def require_at_least_one_field(cls, data: Any) -> Any:
+        if isinstance(data, dict) and not data:
+            raise ValueError("At least one evidence field is required.")
+        return data

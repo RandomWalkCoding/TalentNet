@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError
-from app.models import Candidate, CandidateScore, Evidence
+from app.models import Candidate, CandidateScore
 from app.schemas.candidate import CandidateDetail, CandidateListItem, CandidateScoreRead
 from app.schemas.evidence import EvidenceRead
 
@@ -82,11 +82,3 @@ def get_candidate_detail(db: Session, candidate_id: str) -> CandidateDetail:
             )
         ],
     )
-
-
-def list_evidence(db: Session, candidate_id: str | None = None) -> list[EvidenceRead]:
-    statement = select(Evidence).order_by(Evidence.observed_at.desc())
-    if candidate_id:
-        statement = statement.where(Evidence.candidate_id == candidate_id)
-    evidence_items = db.scalars(statement).all()
-    return [EvidenceRead.model_validate(item) for item in evidence_items]
