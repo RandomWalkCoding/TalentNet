@@ -16,6 +16,7 @@ class CandidateScore(Base):
     risk_level: Mapped[str] = mapped_column(String(40), default="needs_review")
     recommended_window: Mapped[str | None] = mapped_column(String(120), nullable=True)
     reason_codes: Mapped[list[str]] = mapped_column(JSON, default=list)
+    input_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
     explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
     limitations: Mapped[list[str]] = mapped_column(JSON, default=list)
     model_version: Mapped[str] = mapped_column(String(40), default="seed-v1")

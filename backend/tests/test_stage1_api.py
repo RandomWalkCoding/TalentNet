@@ -75,7 +75,7 @@ def test_stage1_create_update_and_confirm_evidence_refreshes_score() -> None:
     assert confirmed.status_code == 200
     assert confirmed.json()["confirmed_by_user"] is True
     assert after["id"] != before["id"]
-    assert after["model_version"] == "rules-v1"
+    assert after["model_version"] == "rules-v2"
 
 
 def test_stage1_duplicate_evidence_is_rejected() -> None:

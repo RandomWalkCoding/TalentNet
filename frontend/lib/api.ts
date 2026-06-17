@@ -67,6 +67,32 @@ export type CandidateScore = {
   risk_level: string;
   recommended_window: string | null;
   reason_codes: string[];
+  input_snapshot: {
+    evidence_count?: number;
+    confirmed_count?: number;
+    unconfirmed_count?: number;
+    fresh_count?: number;
+    stale_count?: number;
+    avg_confidence?: number;
+    source_weight_total?: number;
+    features?: Array<{
+      code: string;
+      weight: number;
+      confidence_weight: number;
+      summary: string;
+      evidence_ids: string[];
+    }>;
+    evidence?: Array<{
+      id: string;
+      source: string;
+      source_weight: number;
+      confidence: number;
+      confirmed_by_user: boolean;
+      age_days: number;
+      is_fresh: boolean;
+      title: string;
+    }>;
+  };
   explanation: string | null;
   limitations: string[];
   model_version: string;

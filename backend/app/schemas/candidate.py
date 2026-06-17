@@ -13,6 +13,7 @@ class CandidateScoreRead(BaseModel):
     risk_level: str
     recommended_window: str | None
     reason_codes: list[str]
+    input_snapshot: dict
     explanation: str | None
     limitations: list[str]
     model_version: str

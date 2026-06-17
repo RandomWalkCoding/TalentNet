@@ -52,7 +52,7 @@ def test_stage5_confirm_evidence_refreshes_score() -> None:
     assert confirmed.status_code == 200
     assert confirmed.json()["source"] == "maimai_visible"
     assert len(evidence.json()) >= 2
-    assert score.json()["model_version"] == "rules-v1"
+    assert score.json()["model_version"] == "rules-v2"
 
 
 def test_stage5_edit_evidence_draft_before_confirming() -> None:
