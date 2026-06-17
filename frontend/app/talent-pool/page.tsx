@@ -31,14 +31,17 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
   ]);
 
   return (
-    <section className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-muted-foreground">人才猎场</p>
-        <h1 className="mt-1 text-2xl font-semibold">每日行动列表</h1>
+    <section className="tn-page">
+      <div className="tn-page-header">
+        <p className="tn-kicker">人才猎场</p>
+        <h1 className="tn-title">每日行动列表</h1>
+        <p className="tn-copy">
+          把候选人从风险线索推进到可执行跟进。筛选后直接更新状态或记录反馈。
+        </p>
       </div>
 
-      <form className="grid gap-3 rounded-lg border bg-white p-4 shadow-sm md:grid-cols-4">
-        <select name="company_id" defaultValue={params.company_id ?? ""} className="rounded-md border px-3 py-2 text-sm">
+      <form className="tn-surface grid gap-3 rounded-lg p-4 md:grid-cols-4">
+        <select name="company_id" defaultValue={params.company_id ?? ""} className="tn-field">
           <option value="">全部公司</option>
           {companies.map((company) => (
             <option key={company.id} value={company.id}>
@@ -46,7 +49,7 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
             </option>
           ))}
         </select>
-        <select name="risk_level" defaultValue={params.risk_level ?? ""} className="rounded-md border px-3 py-2 text-sm">
+        <select name="risk_level" defaultValue={params.risk_level ?? ""} className="tn-field">
           <option value="">全部风险</option>
           {Object.entries(RISK_LEVEL_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
@@ -54,7 +57,7 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
             </option>
           ))}
         </select>
-        <select name="status" defaultValue={params.status ?? ""} className="rounded-md border px-3 py-2 text-sm">
+        <select name="status" defaultValue={params.status ?? ""} className="tn-field">
           <option value="">全部状态</option>
           {Object.entries(FOLLOW_STATUS_LABELS)
             .filter(([value]) => ["watching", "contacted", "in_process", "closed"].includes(value))
@@ -65,7 +68,7 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
             ))}
         </select>
         <div className="flex items-center justify-between gap-3">
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex items-center gap-2 text-sm font-bold">
             <input
               type="checkbox"
               name="pending_feedback"
@@ -75,51 +78,51 @@ export default async function TalentPoolPage({ searchParams }: TalentPoolPagePro
             />
             待反馈
           </label>
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button type="submit" className="tn-button tn-button-primary">
             筛选
           </button>
         </div>
       </form>
 
-      <div className="overflow-hidden rounded-lg border bg-white shadow-sm">
-        <table className="w-full border-collapse text-sm">
-          <thead className="bg-muted text-left text-muted-foreground">
+      <div className="tn-surface overflow-hidden rounded-lg">
+        <table className="tn-table">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-medium">候选人</th>
-              <th className="px-4 py-3 font-medium">公司/岗位</th>
-              <th className="px-4 py-3 font-medium">风险</th>
-              <th className="px-4 py-3 font-medium">窗口期</th>
-              <th className="px-4 py-3 font-medium">优先级</th>
-              <th className="px-4 py-3 font-medium">状态</th>
-              <th className="px-4 py-3 font-medium">反馈</th>
+              <th>候选人</th>
+              <th>公司/岗位</th>
+              <th>风险</th>
+              <th>窗口期</th>
+              <th>优先级</th>
+              <th>状态</th>
+              <th>反馈</th>
             </tr>
           </thead>
           <tbody>
             {items.length > 0 ? (
               items.map((item) => (
-                <tr key={item.id} className="border-t">
-                  <td className="px-4 py-3">
-                    <Link href={`/candidates/${item.candidate_id}`} className="font-medium hover:underline">
+                <tr key={item.id}>
+                  <td>
+                    <Link href={`/candidates/${item.candidate_id}`} className="tn-link">
                       {item.candidate_name}
                     </Link>
                     <p className="mt-1 text-xs text-muted-foreground">{item.location}</p>
                   </td>
-                  <td className="px-4 py-3">
-                    <p>{item.company_name}</p>
+                  <td>
+                    <p className="font-semibold">{item.company_name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{item.title}</p>
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <RiskBadge level={item.risk_level} />
                     <p className="mt-1 text-xs text-muted-foreground">
                       {item.risk_score ?? "-"} / {item.confidence_score ?? "-"}
                     </p>
                   </td>
-                  <td className="px-4 py-3">{item.recommended_window ?? "-"}</td>
-                  <td className="px-4 py-3">{PRIORITY_LABELS[item.priority] ?? item.priority}</td>
-                  <td className="px-4 py-3">
+                  <td>{item.recommended_window ?? "-"}</td>
+                  <td className="font-black">{PRIORITY_LABELS[item.priority] ?? item.priority}</td>
+                  <td>
                     <TalentPoolStatusControl itemId={item.id} status={item.status} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <QuickFeedbackControl candidateId={item.candidate_id} />
                   </td>
                 </tr>

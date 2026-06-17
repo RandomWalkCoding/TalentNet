@@ -60,7 +60,7 @@ class BrowserTaskService:
                 message="Browser task does not exist.",
                 status_code=404,
             )
-        if task.status in {"completed", "failed"}:
+        if task.status in {"completed", "failed", "cancelled"}:
             return BrowserTaskRead.model_validate(task)
         task.status = "cancelled"
         db.commit()
@@ -128,13 +128,13 @@ class BrowserTaskService:
             "candidate_id": payload.candidate_id,
             "company_id": payload.company_id,
             "source": source,
-            "title": f"Demo 浏览器任务：{payload.query}",
+            "title": f"Demo 网页搜索任务：{payload.query}",
             "url": self._demo_url(payload.target_site, payload.query),
             "screenshot_path": self._demo_screenshot_path(task_id),
             "summary": (
-                "Demo 阶段由后端浏览器任务服务生成证据草稿。"
+                "Demo 阶段由后端网页任务服务生成证据草稿。"
                 "真实 Playwright 会话将在用户授权登录后读取用户可见页面，"
-                "当前结果需用户确认后才会写入证据库。"
+                "当前结果需要用户确认后才会写入证据库。"
             ),
             "raw_text": f"target_site={payload.target_site}; query={payload.query}",
             "confidence": 0.66,

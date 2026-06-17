@@ -23,6 +23,7 @@ export function TalentPoolStatusControl({
   const [isUpdating, setIsUpdating] = useState(false);
 
   async function onChange(nextStatus: string) {
+    if (isUpdating || nextStatus === status) return;
     setIsUpdating(true);
     try {
       await updateTalentPoolItem(itemId, { status: nextStatus });
@@ -37,7 +38,7 @@ export function TalentPoolStatusControl({
       value={status}
       disabled={isUpdating}
       onChange={(event) => onChange(event.target.value)}
-      className="rounded-md border bg-white px-2 py-1 text-sm"
+      className="tn-field min-w-24 px-2 py-1 disabled:opacity-60"
     >
       {STATUS_OPTIONS.map((option) => (
         <option key={option.value} value={option.value}>

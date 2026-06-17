@@ -15,8 +15,8 @@ export const RISK_LEVEL_CLASSES: Record<string, string> = {
 };
 
 export const SOURCE_LABELS: Record<string, string> = {
-  linkedin_visible: "LinkedIn 可见页",
-  maimai_visible: "脉脉可见页",
+  linkedin_visible: "LinkedIn 可见页面",
+  maimai_visible: "脉脉可见页面",
   arxiv: "arXiv",
   patent: "专利",
   company_site: "公司官网",

@@ -37,6 +37,7 @@ export function FeedbackPanel({
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setError(null);
     try {
@@ -56,15 +57,14 @@ export function FeedbackPanel({
   }
 
   return (
-    <div className="rounded-lg border bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold">反馈闭环</h2>
-      <form className="mt-4 space-y-3" onSubmit={onSubmit}>
-        <div className="grid gap-3 md:grid-cols-2">
-          <select
-            value={outcome}
-            onChange={(event) => setOutcome(event.target.value)}
-            className="rounded-md border px-3 py-2 text-sm"
-          >
+    <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
+      <form className="tn-surface rounded-lg p-5" onSubmit={onSubmit}>
+        <h2 className="font-black">记录反馈</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          将触达结果写回后端，形成坏例和转化闭环。
+        </p>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <select value={outcome} onChange={(event) => setOutcome(event.target.value)} className="tn-field">
             {OUTCOMES.map((item) => (
               <option key={item} value={item}>
                 {OUTCOME_LABELS[item]}
@@ -74,7 +74,7 @@ export function FeedbackPanel({
           <select
             value={contactChannel}
             onChange={(event) => setContactChannel(event.target.value)}
-            className="rounded-md border px-3 py-2 text-sm"
+            className="tn-field"
           >
             {CHANNELS.map((item) => (
               <option key={item} value={item}>
@@ -86,34 +86,30 @@ export function FeedbackPanel({
         <textarea
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          rows={3}
+          rows={4}
           placeholder="记录候选人反馈、原话或判断偏差"
-          className="w-full rounded-md border px-3 py-2 text-sm"
+          className="tn-field mt-3"
         />
-        <div className="flex items-center justify-between gap-3">
-          {error ? <p className="text-sm text-red-700">{error}</p> : <span />}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
-          >
+        <div className="mt-3 flex items-center justify-between gap-3">
+          {error ? <p className="text-sm font-semibold text-red-700">{error}</p> : <span />}
+          <button type="submit" disabled={isSubmitting} className="tn-button tn-button-primary">
             <Send className="h-4 w-4" />
             {isSubmitting ? "提交中" : "记录反馈"}
           </button>
         </div>
       </form>
 
-      <div className="mt-5 border-t pt-4">
-        <div className="mb-3 flex items-center justify-between">
-          <p className="font-medium">反馈历史</p>
-          <span className="text-sm text-muted-foreground">{feedback.length} 条</span>
+      <div className="tn-surface rounded-lg">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h2 className="font-black">反馈历史</h2>
+          <span className="text-sm font-bold text-muted-foreground">{feedback.length} 条</span>
         </div>
-        <div className="space-y-3">
+        <div className="divide-y divide-border">
           {feedback.length > 0 ? (
             feedback.map((item) => (
-              <div key={item.id} className="rounded-md border p-3 text-sm">
+              <article key={item.id} className="px-5 py-4 text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-medium">{OUTCOME_LABELS[item.outcome] ?? item.outcome}</p>
+                  <p className="font-black">{OUTCOME_LABELS[item.outcome] ?? item.outcome}</p>
                   <span className="text-xs text-muted-foreground">
                     {new Date(item.created_at).toLocaleString("zh-CN")}
                   </span>
@@ -124,10 +120,10 @@ export function FeedbackPanel({
                     : "未记录渠道"}
                 </p>
                 {item.note ? <p className="mt-2 leading-6">{item.note}</p> : null}
-              </div>
+              </article>
             ))
           ) : (
-            <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+            <p className="px-5 py-8 text-sm text-muted-foreground">
               暂无反馈。触达候选人后在这里补全 Outcome。
             </p>
           )}

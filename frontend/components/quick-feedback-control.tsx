@@ -14,6 +14,7 @@ export function QuickFeedbackControl({ candidateId }: { candidateId: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function onSubmit() {
+    if (isSubmitting) return;
     setIsSubmitting(true);
     try {
       await createFeedback({
@@ -33,7 +34,7 @@ export function QuickFeedbackControl({ candidateId }: { candidateId: string }) {
       <select
         value={outcome}
         onChange={(event) => setOutcome(event.target.value)}
-        className="rounded-md border bg-white px-2 py-1 text-sm"
+        className="tn-field min-w-28 px-2 py-1"
       >
         {QUICK_OUTCOMES.map((item) => (
           <option key={item} value={item}>
@@ -45,7 +46,7 @@ export function QuickFeedbackControl({ candidateId }: { candidateId: string }) {
         type="button"
         disabled={isSubmitting}
         onClick={onSubmit}
-        className="rounded-md border px-2 py-1 text-sm hover:bg-muted disabled:opacity-60"
+        className="tn-button tn-button-secondary min-h-8 px-2 py-1"
       >
         记录
       </button>

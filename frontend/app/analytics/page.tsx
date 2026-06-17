@@ -9,38 +9,39 @@ export default async function AnalyticsPage() {
   );
 
   return (
-    <section className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-muted-foreground">效能分析</p>
-        <h1 className="mt-1 text-2xl font-semibold">MVP 指标看板</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          指标基于当前 Demo 数据实时计算，重置种子数据后会回到初始状态。
+    <section className="tn-page">
+      <div className="tn-page-header">
+        <p className="tn-kicker">效能分析</p>
+        <h1 className="tn-title">MVP 指标看板</h1>
+        <p className="tn-copy">
+          指标基于当前 Demo 数据实时计算。重置种子数据后会回到初始状态。
         </p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {analytics.metrics.map((metric) => (
-          <div key={metric.key} className="rounded-lg border bg-white p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">{metric.label}</p>
-            <p className="mt-2 text-3xl font-semibold">{metric.display_value}</p>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {metric.description}
-            </p>
+          <div key={metric.key} className="tn-surface tn-metric rounded-lg p-5">
+            <p className="text-sm font-bold text-muted-foreground">{metric.label}</p>
+            <p className="mt-2 text-4xl font-black">{metric.display_value}</p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{metric.description}</p>
           </div>
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-lg border bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold">反馈漏斗</h2>
-          <div className="mt-5 space-y-4">
+      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
+        <div className="tn-surface rounded-lg">
+          <div className="border-b border-border px-5 py-4">
+            <h2 className="font-black">反馈漏斗</h2>
+            <p className="mt-1 text-xs text-muted-foreground">从风险识别到进入流程</p>
+          </div>
+          <div className="space-y-4 p-5">
             {analytics.funnel.map((step) => (
               <div key={step.key}>
                 <div className="mb-2 flex items-center justify-between text-sm">
-                  <span>{step.label}</span>
-                  <span className="font-medium">{step.count}</span>
+                  <span className="font-bold">{step.label}</span>
+                  <span className="font-black">{step.count}</span>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 overflow-hidden rounded-full bg-muted">
                   <div
                     className="h-full rounded-full bg-primary"
                     style={{ width: `${Math.max((step.count / maxFunnel) * 100, step.count ? 8 : 0)}%` }}
@@ -51,23 +52,26 @@ export default async function AnalyticsPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold">简单趋势</h2>
-          <div className="mt-5 space-y-4">
+        <div className="tn-surface rounded-lg">
+          <div className="border-b border-border px-5 py-4">
+            <h2 className="font-black">简单趋势</h2>
+            <p className="mt-1 text-xs text-muted-foreground">按反馈日期聚合 Demo 事件</p>
+          </div>
+          <div className="grid gap-3 p-5">
             {analytics.trend.map((point) => (
-              <div key={point.label} className="rounded-md border p-4">
-                <p className="mb-3 text-sm font-medium">{point.label}</p>
+              <div key={point.label} className="rounded-md border bg-white p-4">
+                <p className="mb-3 text-sm font-black">{point.label}</p>
                 {[
-                  ["高风险", point.high_risk, "bg-red-500"],
-                  ["已入猎场", point.in_pool, "bg-orange-500"],
+                  ["高风险", point.high_risk, "bg-red-600"],
+                  ["已入猎场", point.in_pool, "bg-amber-600"],
                   ["已触达", point.contacted, "bg-primary"]
                 ].map(([label, value, color]) => (
                   <div key={label} className="mb-3 last:mb-0">
                     <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
-                      <span>{label}</span>
-                      <span>{value}</span>
+                      <span className="font-bold">{label}</span>
+                      <span className="font-black">{value}</span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                       <div
                         className={`h-full rounded-full ${color}`}
                         style={{

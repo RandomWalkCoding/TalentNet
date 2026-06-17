@@ -19,17 +19,23 @@ class LLMService:
                 status_code=400,
             )
 
-        latest_score = sorted(
-            candidate.scores, key=lambda score: score.created_at, reverse=True
-        )[0] if candidate.scores else None
+        latest_score = (
+            sorted(candidate.scores, key=lambda score: score.created_at, reverse=True)[0]
+            if candidate.scores
+            else None
+        )
         evidence_ids = [item.id for item in evidence_items[:3]]
         evidence_text = "；".join(item.summary for item in evidence_items[:3])
 
         conflict_notes: list[str] = []
         if latest_score and latest_score.risk_level == "needs_review":
             conflict_notes.append("当前评分置信度不足，需要人工核实后再作为触达依据。")
-        if any(item.source == "company_site" for item in evidence_items) and latest_score and latest_score.risk_score >= 70:
-            conflict_notes.append("存在公司官网或公开项目页证据，需确认候选人是否仍在核心项目中。")
+        if (
+            any(item.source == "company_site" for item in evidence_items)
+            and latest_score
+            and latest_score.risk_score >= 70
+        ):
+            conflict_notes.append("存在公司官网或公开项目页证据，需要确认候选人是否仍在核心项目中。")
 
         return AISummaryResponse(
             candidate_id=candidate.id,
@@ -68,8 +74,8 @@ class LLMService:
                 tone="专业直接",
                 message=(
                     f"你好 {candidate.name}，最近关注到你在 {topic} 方向的经历。"
-                    f"我们正在看一个和大规模 AI 系统落地相关的机会，"
-                    f"想请教你是否愿意做一次低压力交流。"
+                    "我们正在看一个和大规模 AI 系统落地相关的机会，"
+                    "想请教你是否愿意做一次低压力交流。"
                 ),
                 evidence_ids=cited,
             ),
@@ -78,7 +84,7 @@ class LLMService:
                 message=(
                     f"你好 {candidate.name}，看到你在 {company} 的公开经历和近期相关信号，"
                     f"我对你在 {topic} 方向的判断很感兴趣。"
-                    f"如果方便，想约 20 分钟交流行业和技术趋势。"
+                    "如果方便，想约 20 分钟交流行业和技术趋势。"
                 ),
                 evidence_ids=cited,
             ),
@@ -86,8 +92,8 @@ class LLMService:
                 tone="机会探索",
                 message=(
                     f"你好 {candidate.name}，我们在搭建一个需要 {topic} 经验的核心团队。"
-                    f"不确定你近期是否开放了解外部机会，"
-                    f"如果时机合适，我可以先发一份简短背景给你。"
+                    "不确定你近期是否开放了解外部机会，"
+                    "如果时机合适，我可以先发一份简短背景给你。"
                 ),
                 evidence_ids=cited,
             ),

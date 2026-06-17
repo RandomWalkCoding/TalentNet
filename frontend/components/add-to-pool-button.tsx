@@ -12,6 +12,7 @@ export function AddToPoolButton({ candidateId }: { candidateId: string }) {
   const [message, setMessage] = useState<string | null>(null);
 
   async function onAdd() {
+    if (isAdding) return;
     setIsAdding(true);
     setMessage(null);
     try {
@@ -26,17 +27,17 @@ export function AddToPoolButton({ candidateId }: { candidateId: string }) {
   }
 
   return (
-    <div className="flex flex-col items-end gap-2">
+    <div className="flex flex-col items-start gap-2 lg:items-end">
       <button
         type="button"
         onClick={onAdd}
         disabled={isAdding}
-        className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="tn-button tn-button-primary"
       >
         <Crosshair className="h-4 w-4" />
         {isAdding ? "加入中" : "加入人才猎场"}
       </button>
-      {message ? <p className="text-xs text-muted-foreground">{message}</p> : null}
+      {message ? <p className="text-xs font-semibold text-slate-300">{message}</p> : null}
     </div>
   );
 }

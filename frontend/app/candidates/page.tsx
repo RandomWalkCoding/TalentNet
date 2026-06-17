@@ -7,40 +7,45 @@ export default async function CandidatesPage() {
   const candidates = await getCandidates();
 
   return (
-    <section className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-muted-foreground">候选人</p>
-        <h1 className="mt-1 text-2xl font-semibold">候选人监测列表</h1>
+    <section className="tn-page">
+      <div className="tn-page-header">
+        <p className="tn-kicker">候选人</p>
+        <h1 className="tn-title">候选人监测列表</h1>
+        <p className="tn-copy">
+          按风险信号、公司和专业方向扫描候选人。评分由后端规则引擎生成，前端只展示和触发操作。
+        </p>
       </div>
-      <div className="overflow-hidden rounded-lg border bg-white shadow-sm">
-        <table className="w-full border-collapse text-sm">
-          <thead className="bg-muted text-left text-muted-foreground">
+
+      <div className="tn-surface overflow-hidden rounded-lg">
+        <table className="tn-table">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-medium">候选人</th>
-              <th className="px-4 py-3 font-medium">公司</th>
-              <th className="px-4 py-3 font-medium">岗位</th>
-              <th className="px-4 py-3 font-medium">领域</th>
-              <th className="px-4 py-3 font-medium">风险</th>
-              <th className="px-4 py-3 font-medium">分数</th>
+              <th>候选人</th>
+              <th>公司</th>
+              <th>岗位</th>
+              <th>方向</th>
+              <th>风险</th>
+              <th>风险/置信度</th>
             </tr>
           </thead>
           <tbody>
             {candidates.map((candidate) => (
-              <tr key={candidate.id} className="border-t">
-                <td className="px-4 py-3">
-                  <Link href={`/candidates/${candidate.id}`} className="font-medium hover:underline">
+              <tr key={candidate.id}>
+                <td>
+                  <Link href={`/candidates/${candidate.id}`} className="tn-link">
                     {candidate.name}
                   </Link>
                   <p className="mt-1 text-xs text-muted-foreground">{candidate.location}</p>
                 </td>
-                <td className="px-4 py-3">{candidate.company_name}</td>
-                <td className="px-4 py-3">{candidate.title}</td>
-                <td className="px-4 py-3">{candidate.domain}</td>
-                <td className="px-4 py-3">
+                <td className="font-semibold">{candidate.company_name}</td>
+                <td>{candidate.title}</td>
+                <td>{candidate.domain}</td>
+                <td>
                   <RiskBadge level={candidate.risk_level} />
                 </td>
-                <td className="px-4 py-3">
-                  {candidate.risk_score ?? "-"} / {candidate.confidence_score ?? "-"}
+                <td>
+                  <span className="font-black">{candidate.risk_score ?? "-"}</span>
+                  <span className="text-muted-foreground"> / {candidate.confidence_score ?? "-"}</span>
                 </td>
               </tr>
             ))}

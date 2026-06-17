@@ -1,54 +1,83 @@
 # Stage 0 Verification
 
-Branch: `feature/stage-0`
+## Branch
+
+- Current branch: `feature/stage-0`
+- Based on existing completed demo branch: `feature/stage-8`
+- Legacy old stage-0 branch preserved as: `feature/stage-0-legacy`
 
 ## Scope
 
-- Backend FastAPI skeleton.
-- SQLite configuration placeholder.
-- Unified error response structure.
-- `GET /api/health`.
-- Frontend Next.js skeleton.
-- Base shell with sidebar, topbar, and content area.
-- Routes required by stage 0.
-- Frontend dashboard calls backend health endpoint.
+Stage 0 is the baseline cleanup stage for the existing demo. It does not implement Stage 1+ product features.
 
-## Verification
+Completed work:
 
-Backend tests:
+- Backend text cleanup for core AI/demo services.
+- Backend pytest database isolation through `backend/tests/conftest.py`.
+- PRD gap review and technical documents updated.
+- Stage task list updated to include Demo PRD P1 functions:
+  - AI browser task real execution
+  - Semi-automatic relationship graph
+  - Manager view
+- Frontend high-end visual baseline applied through global style tokens and interaction polish.
+- Dependency/build artifacts are excluded from repository scope.
 
-```bash
+## Backend Verification
+
+Command:
+
+```powershell
 cd backend
-python -m pytest
+$py='C:\Users\HUAWEI\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $py -m pytest
 ```
 
 Result:
 
 ```text
-1 passed
+20 passed
 ```
 
-Frontend build:
+Additional check:
 
-```bash
+```powershell
+& $py -m compileall -q app scripts tests
+```
+
+Result:
+
+```text
+compileall_ok
+```
+
+## Frontend Verification
+
+Stage 0 frontend work is limited to baseline visual polish and UTF-8 text cleanup.
+
+Frontend build was not re-run in the final pass because `frontend/node_modules` was intentionally removed from the workspace to avoid keeping dependencies inside the project directory. To verify locally:
+
+```powershell
 cd frontend
-npm run build
+npm.cmd install
+npm.cmd run build
 ```
 
-Result:
+## Repository Cleanliness
 
-```text
-Compiled successfully
-```
+Must not commit:
 
-Runtime smoke test:
+- `frontend/node_modules`
+- `frontend/.next`
+- `backend/talentnet.db`
+- `__pycache__`
+- `.pytest_cache`
+- PDF/docx local product notes unless explicitly requested
 
-```text
-GET http://127.0.0.1:8000/api/health -> 200, status ok
-GET http://127.0.0.1:3000/dashboard -> 200, renders TalentNet
-```
+## Frontend/Backend Boundary
 
-## Notes
+Confirmed for Stage 0:
 
-- Frontend uses system font stack instead of `next/font/google` so local/offline builds do not depend on Google Fonts.
-- PowerShell blocks `npm.ps1` in this environment; use `npm.cmd`.
+- Frontend does not call LLM directly.
+- Frontend does not control Playwright directly.
+- Frontend does not access the database.
+- Backend owns AI, browser task, scoring, persistence and test isolation.

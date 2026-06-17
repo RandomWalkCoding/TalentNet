@@ -3,8 +3,8 @@ import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
 
 export const metadata: Metadata = {
-  title: "TalentNet",
-  description: "Competitive talent intelligence workspace"
+  title: "TalentNet 竞对人才情报系统",
+  description: "AI 辅助的竞对人才情报工作台"
 };
 
 export default function RootLayout({

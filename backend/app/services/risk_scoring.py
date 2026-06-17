@@ -73,9 +73,11 @@ class RiskScoringService:
                 risk_score=20,
                 confidence_score=35,
                 risk_level="needs_review",
-                recommended_window="证据不足，需先补充可确认信号",
+                recommended_window="证据不足，需要先补充可确认信号",
                 reason_codes=[],
-                explanation="当前候选人缺少可确认的证据，系统无法形成可靠流动倾向判断。",
+                explanation=(
+                    "当前候选人缺少可确认的证据，系统无法形成可靠的流动倾向判断。"
+                ),
                 limitations=["无证据时必须人工核实，不能输出确定性判断。"],
                 model_version=self.model_version,
             )
@@ -189,7 +191,7 @@ class RiskScoringService:
             "high": "未来 2 周内",
             "medium": "未来 1 个月观察",
             "low": "暂不建议主动触达",
-            "needs_review": "证据不足，需人工核实",
+            "needs_review": "证据不足，需要人工核实",
         }[risk_level]
 
     def _explanation(
@@ -197,7 +199,7 @@ class RiskScoringService:
     ) -> str:
         if not features:
             return f"{candidate.name} 当前证据较少，系统将其标记为待核实。"
-        feature_text = "、".join(feature.summary for feature in features)
+        feature_text = "；".join(feature.summary for feature in features)
         return (
             f"{candidate.name} 的当前判断依据包括：{feature_text}。"
             f"系统按规则模型计算后标记为 {risk_level}。"

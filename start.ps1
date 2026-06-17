@@ -21,13 +21,16 @@ if (Test-PortInUse 3000) {
   throw "Port 3000 is already in use. Stop the existing frontend process first."
 }
 
-Write-Host "Installing backend dependencies..."
-& $python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r "$root\backend\requirements.txt"
+if (-not (Test-Path "$root\frontend\node_modules")) {
+  throw "Frontend dependencies are not installed. Run npm.cmd install inside frontend before starting the demo."
+}
 
-Write-Host "Installing frontend dependencies..."
-Push-Location "$root\frontend"
-npm.cmd install
-Pop-Location
+if (-not (Test-Path "$root\frontend\.next")) {
+  Write-Host "Building frontend for stable CSS assets..."
+  Push-Location "$root\frontend"
+  npm.cmd run build
+  Pop-Location
+}
 
 Write-Host "Resetting demo seed data..."
 Push-Location "$root\backend"
@@ -38,17 +41,18 @@ Write-Host "Starting backend on http://127.0.0.1:8000"
 $backend = Start-Process -FilePath $python -ArgumentList "-m","uvicorn","app.main:app","--host","127.0.0.1","--port","8000" -WorkingDirectory "$root\backend" -PassThru -WindowStyle Hidden
 
 Write-Host "Starting frontend on http://127.0.0.1:3000"
-$frontend = Start-Process -FilePath "npm.cmd" -ArgumentList "run","dev","--","--hostname","127.0.0.1","--port","3000" -WorkingDirectory "$root\frontend" -PassThru
+$frontendArgs = "/c", "set NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000&& npm.cmd run start -- --hostname 127.0.0.1 --port 3000"
+$frontend = Start-Process -FilePath "cmd.exe" -ArgumentList $frontendArgs -WorkingDirectory "$root\frontend" -PassThru -WindowStyle Hidden
 
 Write-Host ""
 Write-Host "TalentNet Demo is starting."
 Write-Host "Frontend: http://127.0.0.1:3000"
 Write-Host "Backend:  http://127.0.0.1:8000/api/health"
-Write-Host "Press Ctrl+C in this window, then close spawned processes if needed."
-Start-Process "http://127.0.0.1:3000"
+Write-Host "Press Ctrl+C in this window to stop the backend and frontend."
 
 try {
   Wait-Process -Id $frontend.Id
 } finally {
   Stop-Process -Id $backend.Id -Force -ErrorAction SilentlyContinue
+  Stop-Process -Id $frontend.Id -Force -ErrorAction SilentlyContinue
 }

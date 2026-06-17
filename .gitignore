@@ -11,3 +11,15 @@ coverage/
 *.log
 backend/talentnet.db
 talentnet.db
+
+# Local product docs and generated artifacts
+*.pdf
+*.docx
+PRD.md
+PRD完整性Review.md
+DealSight_AI_PRD.md_DealSight_AI_PRD.pdf
+TalentNet-PRD.md_TalentNet-PRD.pdf
+
+# Local Codex skill installs
+.agents/
+skills-lock.json

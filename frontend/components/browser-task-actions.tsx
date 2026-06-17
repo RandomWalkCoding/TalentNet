@@ -20,6 +20,7 @@ export function BrowserTaskActions({
   const [error, setError] = useState<string | null>(null);
 
   async function onConfirm() {
+    if (isWorking) return;
     setIsWorking(true);
     setError(null);
     try {
@@ -33,6 +34,7 @@ export function BrowserTaskActions({
   }
 
   async function onCancel() {
+    if (isWorking) return;
     setIsWorking(true);
     setError(null);
     try {
@@ -52,7 +54,7 @@ export function BrowserTaskActions({
           type="button"
           onClick={onConfirm}
           disabled={isWorking}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-60"
+          className="tn-button tn-button-primary"
         >
           <Check className="h-4 w-4" />
           确认入库
@@ -63,7 +65,7 @@ export function BrowserTaskActions({
           type="button"
           onClick={onCancel}
           disabled={isWorking}
-          className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-muted disabled:opacity-60"
+          className="tn-button tn-button-secondary"
         >
           <X className="h-4 w-4" />
           取消
