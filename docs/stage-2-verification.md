@@ -1,60 +1,63 @@
-# Stage 2 Verification
+# Stage 2 Verification - LLM Gateway 与真实模型调用
 
-Branch: `feature/stage-2`
+## 分支
 
-## Scope
+- `feature/stage-2`
+- 基于 `feature/stage-1`
 
-- Implemented backend `RiskScoringService`.
-- Added reason-code extraction from evidence.
-- Calculated:
-  - `risk_score`
-  - `confidence_score`
-  - `risk_level`
-  - `recommended_window`
-- Added APIs:
-  - `GET /api/candidates/{id}/score`
-  - `POST /api/candidates/{id}/refresh-score`
-- Added frontend `CandidateScoreCard`.
-- Candidate detail page now displays score, confidence, risk label, reason codes, recommendation window, explanation, limitations, and refresh button.
+## 后端完成项
 
-## Verification
+- 新增 `LLMGateway`
+- 支持 OpenAI-compatible 配置：
+  - `TALENTNET_LLM_PROVIDER`
+  - `TALENTNET_LLM_MODEL`
+  - `TALENTNET_LLM_API_KEY`
+  - `TALENTNET_LLM_BASE_URL`
+  - `TALENTNET_LLM_TIMEOUT_SECONDS`
+- 新增 `GET /api/llm/status`
+- `generate-summary` 与 `generate-outreach` 通过 Gateway 生成
+- 无 API Key、模型失败、JSON 不合法、证据引用不合法时自动降级到本地结构化模板
+- LLM 输出必须引用当前候选人的 evidence id
+- 增加 OpenAI-compatible mock 测试
 
-Backend tests:
+## 前端完成项
 
-```bash
+- AI 面板展示模型配置状态
+- AI 面板展示生成中、失败、真实模型/本地降级提示
+- AI 摘要展示 cited evidence
+- 外联话术仍可编辑和复制
+- 前端只调用后端 API，不持有 LLM API Key
+
+## 验证命令
+
+```powershell
 cd backend
-python -m pytest
+$py='C:\Users\HUAWEI\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $py -m pytest
+& $py -m compileall app tests
+
+cd ..\frontend
+npm.cmd install
+npm.cmd run build
 ```
 
-Result:
+## 验证结果
 
-```text
-6 passed
-```
+- Backend tests: `25 passed`
+- Backend compileall: passed
+- Frontend build: passed
+- Runtime smoke:
+  - `GET /api/llm/status` 返回 `provider=local`、`configured=false`
+  - `POST /api/candidates/cand_lin_chen/generate-summary` 返回 `used_fallback=true`
+  - `POST /api/candidates/cand_lin_chen/generate-outreach` 返回 3 条话术
+  - `/candidates/cand_lin_chen` 返回 200，页面包含“模型状态”
 
-Frontend build:
+## 清理要求
 
-```bash
-cd frontend
-npm run build
-```
+- `frontend/node_modules`
+- `frontend/.next`
+- `backend/talentnet.db`
+- Python `__pycache__`
+- `.pytest_cache`
 
-Result:
-
-```text
-Compiled successfully
-```
-
-Runtime smoke test:
-
-```text
-GET  /api/candidates/cand_lin_chen/score -> risk_level high
-POST /api/candidates/cand_lin_chen/refresh-score -> model_version rules-v1, risk_score 85
-GET  /api/candidates/cand_lin_chen -> latest_score persisted
-GET  /candidates/cand_lin_chen -> 200, renders refresh button and reason code label
-```
-
-## Notes
-
-- Frontend smoke test used port `3200` to avoid possible local conflicts with previous dev servers.
-- The app itself remains compatible with the default frontend port `3000`.
+以上产物只用于阶段验收，不进入仓库。

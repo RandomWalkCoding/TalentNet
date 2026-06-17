@@ -176,6 +176,9 @@ export type AISummary = {
   conflict_notes: string[];
   cited_evidence_ids: string[];
   limitations: string[];
+  model_provider: string;
+  model_name: string;
+  used_fallback: boolean;
 };
 
 export type OutreachVariant = {
@@ -188,6 +191,17 @@ export type OutreachResponse = {
   candidate_id: string;
   variants: OutreachVariant[];
   compliance_note: string;
+  model_provider: string;
+  model_name: string;
+  used_fallback: boolean;
+};
+
+export type LLMStatus = {
+  provider: string;
+  model: string;
+  configured: boolean;
+  base_url: string | null;
+  fallback_model: string;
 };
 
 export type MetricCard = {
@@ -456,6 +470,10 @@ export async function generateSummary(candidateId: string): Promise<AISummary> {
     throw new Error(`API request failed: ${response.status} generate summary`);
   }
   return response.json() as Promise<AISummary>;
+}
+
+export function getLLMStatus() {
+  return getJson<LLMStatus>("/api/llm/status");
 }
 
 export async function generateOutreach(candidateId: string): Promise<OutreachResponse> {
