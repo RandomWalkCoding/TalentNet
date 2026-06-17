@@ -1,6 +1,20 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class CompanyCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    industry: str = Field(min_length=1, max_length=120)
+    website: str | None = Field(default=None, max_length=240)
+    monitor_status: str = Field(default="active", max_length=40)
+
+
+class CompanyUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    industry: str | None = Field(default=None, min_length=1, max_length=120)
+    website: str | None = Field(default=None, max_length=240)
+    monitor_status: str | None = Field(default=None, max_length=40)
 
 
 class CompanyRead(BaseModel):

@@ -11,6 +11,13 @@ export type Company = {
   high_risk_count: number;
 };
 
+export type CompanyCreate = {
+  name: string;
+  industry: string;
+  website?: string | null;
+  monitor_status?: string;
+};
+
 export type CandidateListItem = {
   id: string;
   name: string;
@@ -24,6 +31,26 @@ export type CandidateListItem = {
   risk_level: string | null;
   risk_score: number | null;
   confidence_score: number | null;
+};
+
+export type CandidateCreate = {
+  name: string;
+  current_company_id: string;
+  title: string;
+  department?: string | null;
+  location?: string | null;
+  domain?: string | null;
+  profile_summary?: string | null;
+  source_type?: string;
+  follow_status?: string;
+};
+
+export type CandidateImportResult = {
+  created_count: number;
+  duplicate_count: number;
+  failed_count: number;
+  created_candidate_ids: string[];
+  errors: string[];
 };
 
 export type Evidence = {
@@ -300,8 +327,52 @@ export function getCompanies() {
   return getJson<Company[]>("/api/companies");
 }
 
+export async function createCompany(payload: CompanyCreate): Promise<Company> {
+  const response = await fetch(`${API_BASE_URL}/api/companies`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} create company`);
+  }
+  return response.json() as Promise<Company>;
+}
+
 export function getCandidates() {
   return getJson<CandidateListItem[]>("/api/candidates");
+}
+
+export async function createCandidate(payload: CandidateCreate): Promise<CandidateDetail> {
+  const response = await fetch(`${API_BASE_URL}/api/candidates`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} create candidate`);
+  }
+  return response.json() as Promise<CandidateDetail>;
+}
+
+export async function importCandidatesCsv(file: File): Promise<CandidateImportResult> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/api/candidates/import-csv`, {
+    method: "POST",
+    body: formData,
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} import candidates`);
+  }
+  return response.json() as Promise<CandidateImportResult>;
 }
 
 export function getCandidate(id: string) {

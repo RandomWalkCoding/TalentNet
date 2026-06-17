@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 
+import { CompanyForm } from "@/components/company-form";
 import { getCompanies } from "@/lib/api";
 
 export default async function CompaniesPage() {
@@ -12,9 +13,11 @@ export default async function CompaniesPage() {
         <p className="tn-kicker">竞对公司</p>
         <h1 className="tn-title">公司监测列表</h1>
         <p className="tn-copy">
-          查看当前 Demo 中被持续观察的竞对组织，以及每家公司下的候选人风险分布。
+          查看当前被持续观察的组织，以及每家公司下的候选人风险分布。新公司创建后即可录入候选人和证据。
         </p>
       </div>
+
+      <CompanyForm />
 
       <div className="grid gap-4 lg:grid-cols-3">
         {companies.map((company) => (

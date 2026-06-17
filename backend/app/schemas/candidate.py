@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.evidence import EvidenceRead
 
@@ -35,6 +35,38 @@ class CandidateListItem(BaseModel):
     risk_level: str | None = None
     risk_score: int | None = None
     confidence_score: int | None = None
+
+
+class CandidateCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    current_company_id: str
+    title: str = Field(min_length=1, max_length=160)
+    department: str | None = Field(default=None, max_length=160)
+    location: str | None = Field(default=None, max_length=120)
+    domain: str | None = Field(default=None, max_length=120)
+    profile_summary: str | None = None
+    source_type: str = Field(default="manual", max_length=40)
+    follow_status: str = Field(default="new", max_length=40)
+
+
+class CandidateUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    current_company_id: str | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=160)
+    department: str | None = Field(default=None, max_length=160)
+    location: str | None = Field(default=None, max_length=120)
+    domain: str | None = Field(default=None, max_length=120)
+    profile_summary: str | None = None
+    source_type: str | None = Field(default=None, max_length=40)
+    follow_status: str | None = Field(default=None, max_length=40)
+
+
+class CandidateImportResult(BaseModel):
+    created_count: int
+    duplicate_count: int
+    failed_count: int
+    created_candidate_ids: list[str]
+    errors: list[str]
 
 
 class CandidateDetail(BaseModel):
